@@ -338,7 +338,7 @@ const _inlineRuntimeConfig = {
         "headers": {
           "Content-Type": "text/xml; charset=UTF-8",
           "Cache-Control": "public, max-age=600, must-revalidate",
-          "X-Sitemap-Prerendered": "2026-01-12T12:08:48.166Z"
+          "X-Sitemap-Prerendered": "2026-01-12T21:22:09.188Z"
         }
       },
       "/_nuxt/builds/meta/**": {

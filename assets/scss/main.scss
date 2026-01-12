@@ -30,7 +30,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(100deg, #d53232, #d53232, #d53232);
+  background: linear-gradient(100deg, #c09937, #c09937, #c09937);
   background-size: 180% 180%;
   width: 0;
   height: 20%;
@@ -57,3 +57,7 @@ select:focus {
   --tw-ring-color: #d53232 !important;
 }
 
+html,
+body {
+  overflow-x: hidden;
+}

@@ -2,8 +2,13 @@
 import type { DefineComponent, SlotsType } from 'vue'
 type IslandComponent<T extends DefineComponent> = T & DefineComponent<{}, {refresh: () => Promise<void>}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, SlotsType<{ fallback: { error: unknown } }>>
 interface _GlobalComponents {
-      'Disclosure': typeof import("../components/ui/Disclosure.vue")['default']
+      'About': typeof import("../components/ui/About.vue")['default']
+    'AboutNext': typeof import("../components/ui/AboutNext.vue")['default']
+    'Disclosure': typeof import("../components/ui/Disclosure.vue")['default']
     'DisclosureItem': typeof import("../components/ui/DisclosureItem.vue")['default']
+    'Hero': typeof import("../components/ui/Hero.vue")['default']
+    'Map': typeof import("../components/ui/Map.vue")['default']
+    'Services': typeof import("../components/ui/Services.vue")['default']
     'AppFooter': typeof import("../components/AppFooter.vue")['default']
     'AppHeader': typeof import("../components/AppHeader.vue")['default']
     'NuxtWelcome': typeof import("../node_modules/nuxt/dist/app/components/welcome.vue")['default']
@@ -1541,8 +1546,13 @@ interface _GlobalComponents {
     'Body': typeof import("../node_modules/nuxt/dist/head/runtime/components")['Body']
     'NuxtIsland': typeof import("../node_modules/nuxt/dist/app/components/nuxt-island")['default']
     'NuxtRouteAnnouncer': IslandComponent<typeof import("../node_modules/nuxt/dist/app/components/server-placeholder")['default']>
-      'LazyDisclosure': typeof import("../components/ui/Disclosure.vue")['default']
+      'LazyAbout': typeof import("../components/ui/About.vue")['default']
+    'LazyAboutNext': typeof import("../components/ui/AboutNext.vue")['default']
+    'LazyDisclosure': typeof import("../components/ui/Disclosure.vue")['default']
     'LazyDisclosureItem': typeof import("../components/ui/DisclosureItem.vue")['default']
+    'LazyHero': typeof import("../components/ui/Hero.vue")['default']
+    'LazyMap': typeof import("../components/ui/Map.vue")['default']
+    'LazyServices': typeof import("../components/ui/Services.vue")['default']
     'LazyAppFooter': typeof import("../components/AppFooter.vue")['default']
     'LazyAppHeader': typeof import("../components/AppHeader.vue")['default']
     'LazyNuxtWelcome': typeof import("../node_modules/nuxt/dist/app/components/welcome.vue")['default']
@@ -3086,8 +3096,13 @@ declare module 'vue' {
   export interface GlobalComponents extends _GlobalComponents { }
 }
 
+export const About: typeof import("../components/ui/About.vue")['default']
+export const AboutNext: typeof import("../components/ui/AboutNext.vue")['default']
 export const Disclosure: typeof import("../components/ui/Disclosure.vue")['default']
 export const DisclosureItem: typeof import("../components/ui/DisclosureItem.vue")['default']
+export const Hero: typeof import("../components/ui/Hero.vue")['default']
+export const Map: typeof import("../components/ui/Map.vue")['default']
+export const Services: typeof import("../components/ui/Services.vue")['default']
 export const AppFooter: typeof import("../components/AppFooter.vue")['default']
 export const AppHeader: typeof import("../components/AppHeader.vue")['default']
 export const NuxtWelcome: typeof import("../node_modules/nuxt/dist/app/components/welcome.vue")['default']
@@ -4625,8 +4640,13 @@ export const Html: typeof import("../node_modules/nuxt/dist/head/runtime/compone
 export const Body: typeof import("../node_modules/nuxt/dist/head/runtime/components")['Body']
 export const NuxtIsland: typeof import("../node_modules/nuxt/dist/app/components/nuxt-island")['default']
 export const NuxtRouteAnnouncer: IslandComponent<typeof import("../node_modules/nuxt/dist/app/components/server-placeholder")['default']>
+export const LazyAbout: typeof import("../components/ui/About.vue")['default']
+export const LazyAboutNext: typeof import("../components/ui/AboutNext.vue")['default']
 export const LazyDisclosure: typeof import("../components/ui/Disclosure.vue")['default']
 export const LazyDisclosureItem: typeof import("../components/ui/DisclosureItem.vue")['default']
+export const LazyHero: typeof import("../components/ui/Hero.vue")['default']
+export const LazyMap: typeof import("../components/ui/Map.vue")['default']
+export const LazyServices: typeof import("../components/ui/Services.vue")['default']
 export const LazyAppFooter: typeof import("../components/AppFooter.vue")['default']
 export const LazyAppHeader: typeof import("../components/AppHeader.vue")['default']
 export const LazyNuxtWelcome: typeof import("../node_modules/nuxt/dist/app/components/welcome.vue")['default']
