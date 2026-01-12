@@ -1,14 +1,14 @@
 export default {
   "message": [
     {
-      "to": "web@alkuszom.info"
+      "to": "web@autojavito.net"
     }
   ],
   "smtp": {
     "host": "s56.tarhely.com",
     "port": 587,
     "auth": {
-      "user": "web@alkuszom.info",
+      "user": "web@autojavito.net",
       "pass": "#+SpM_HR~QCy"
     }
   }

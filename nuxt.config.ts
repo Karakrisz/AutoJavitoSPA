@@ -1,12 +1,50 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  compatibilityDate: '2026-01-12',
+  runtimeConfig: {
+    public: {
+      apiBaseUrl: process.env.API_BASE_URL || '',
+    },
+  },
   devtools: { enabled: true },
-  css: ['~/assets/css/app.scss'],
+  css: ['~/assets/scss/main.scss', '~/assets/scss/fonts.scss'],
+  postcss: {
+    plugins: {
+      tailwindcss: {},
+      autoprefixer: {},
+    },
+  },
   ssr: true,
-
+  components: [
+    {
+      path: '~/components',
+      pathPrefix: false,
+    },
+    {
+      path: '~/components/ui',
+      prefix: '',
+      global: true,
+    },
+  ],
+  modules: [
+    '@nuxt/image',
+    '@nuxtjs/sitemap',
+    'nuxt-phosphor-icons',
+    [
+      '@nuxtjs/google-fonts',
+      {
+        families: {
+          Montserrat: true,
+          Teko: true,
+          'Big Shoulders Display': '200..900',
+        },
+      },
+    ],
+    '@nuxtjs/robots',
+  ],
   app: {
     head: {
-      title: 'Digital Seed Studio',
+      title: 'Autojavito - Autójavítás Budapesten és környékén',
       htmlAttrs: {
         lang: 'hu',
       },
@@ -17,7 +55,7 @@ export default defineNuxtConfig({
           hid: 'description',
           name: 'description',
           content:
-            'SEO-optimalizált weboldal készítés vállalkozásoknakLegyen weboldalad gyors, modern és keresőoptimalizált!',
+            'Autójavítás Budapesten és környékén. Professzionális szerviz modern eszközökkel és tapasztalt szerelőkkel.',
         },
         { name: 'format-detection', content: 'telephone=no' },
         { hid: 'robots', name: 'robots', content: 'index, follow' },
@@ -34,7 +72,7 @@ export default defineNuxtConfig({
       ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-        { rel: 'canonical', href: 'https://www.alkuszom.info' },
+        { rel: 'canonical', href: 'https://www.autojavito.net' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com' },
         {
@@ -45,31 +83,19 @@ export default defineNuxtConfig({
     },
   },
 
-  modules: [
-    '@nuxt/image',
-    '@nuxtjs/sitemap',
-    [
-      'nuxt-mail',
-      {
-        message: {
-          to: 'web@alkuszom.info',
-        },
-        smtp: {
-          host: 's56.tarhely.com',
-          port: 587,
-          auth: {
-            user: 'web@alkuszom.info',
-            pass: '#+SpM_HR~QCy',
-          },
-        },
-      },
-    ],
-  ],
-
   site: {
-    url: 'https://www.alkuszom.info',
+    url: 'https://www.autojavito.net',
     trailingSlash: true,
   },
 
-  compatibilityDate: '2025-01-21',
+  sitemap: {
+    sources: ['/api/sitemap'],
+    // defaults: { priority: 0.7 },
+  },
+
+  nitro: {
+    prerender: {
+      routes: ['/sitemap.xml'],
+    },
+  },
 })

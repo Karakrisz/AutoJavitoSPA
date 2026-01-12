@@ -1,5 +1,3 @@
-<script setup></script>
-
 <template>
-  <footer>lábléc</footer>
+  <footer>footer</footer>
 </template>

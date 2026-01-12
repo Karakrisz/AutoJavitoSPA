@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+}
+
+@layer components {
+  input[type='text'],
+  input[type='email'],
+  input[type='tel'],
+  input[type='number'],
+  textarea {
+    @apply transition w-full p-2.5 placeholder-zinc-400 leading-tight !text-white bg-transparent focus:border-b-white border-b-zinc-400 border-t-0 border-x-0 appearance-none focus:outline-transparent !important;
+  }
+}
+
+@layer utilities {
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  width: 13px;
+  background: black;
+  border-left: 0 solid black;
+  border-right: 0 solid black;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(100deg, #d53232, #d53232, #d53232);
+  background-size: 180% 180%;
+  width: 0;
+  height: 20%;
+}
+
+[type='text']:focus,
+input:where(:not([type])):focus,
+[type='email']:focus,
+[type='url']:focus,
+[type='password']:focus,
+[type='number']:focus,
+[type='date']:focus,
+[type='datetime-local']:focus,
+[type='month']:focus,
+[type='search']:focus,
+[type='tel']:focus,
+[type='time']:focus,
+[type='week']:focus,
+[multiple]:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  --tw-ring-color: #d53232 !important;
+}
+
