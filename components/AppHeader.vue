@@ -2,11 +2,11 @@
   import { ref } from 'vue'
 
   const links = [
-    { name: 'HOME', link: '/', prefetch: true },
-    { name: 'INTRODUCING', link: '/' },
-    { name: 'LOCATIONS', link: '/' },
-    { name: 'COACHES', link: '/' },
-    { name: 'UPCOMING EVENTS', link: '/' },
+    { name: 'KEZDŐLAP', link: '/', prefetch: true },
+    { name: 'RÓLUNK', link: '/' },
+    { name: 'SZOLGÁLTATÁSOK', link: '/' },
+    { name: 'BLOG', link: '/' },
+    { name: 'IDŐPONTFOGLALÁS', link: '/', isButton: true },
   ]
 
   const activeSection = ref<string | null>('HOME')
@@ -35,6 +35,7 @@
         <div class="flex items-center justify-between menu-nav-con">
           <template v-for="link in links" :key="link.name">
             <NuxtLink
+              v-if="!link.isButton"
               :to="link.link"
               :prefetch="link.prefetch"
               @click="handleLinkClick(link.name)"
@@ -45,6 +46,16 @@
               class="hover:text-[#c09937] transition-colors duration-200 text-sm font-unbounded nav-link"
             >
               {{ link.name }}
+            </NuxtLink>
+            
+            <!-- Speciális IDŐPONTFOGLALÁS gomb -->
+            <NuxtLink
+              v-else
+              :to="link.link"
+              @click="handleLinkClick(link.name)"
+              class="booking-button text-sm font-unbounded"
+            >
+              <span class="booking-button-text">{{ link.name }}</span>
             </NuxtLink>
           </template>
         </div>
@@ -87,6 +98,7 @@
       <nav class="flex flex-col bg-black border-t border-gray-700">
         <template v-for="link in links" :key="link.name">
           <NuxtLink
+            v-if="!link.isButton"
             :to="link.link"
             :prefetch="link.prefetch"
             @click="handleLinkClick(link.name)"
@@ -98,6 +110,16 @@
             class="px-6 py-3 hover:bg-gray-900 hover:text-[#c09937] transition-colors duration-200 text-sm font-unbounded border-b border-gray-700 last:border-b-0"
           >
             {{ link.name }}
+          </NuxtLink>
+          
+          <!-- Speciális IDŐPONTFOGLALÁS gomb mobil nézeten -->
+          <NuxtLink
+            v-else
+            :to="link.link"
+            @click="handleLinkClick(link.name)"
+            class="booking-button-mobile px-6 py-3 border-b border-gray-700 last:border-b-0"
+          >
+            <span class="booking-button-text">{{ link.name }}</span>
           </NuxtLink>
         </template>
       </nav>
@@ -136,6 +158,53 @@
 
   :deep(a) {
     font-weight: 300;
+  }
+
+  /* IDŐPONTFOGLALÁS gomb asztali nézeten */
+  .booking-button {
+    background-color: #c09937;
+    display: inline-block;
+    transform: skew(-20deg);
+    padding: 0.75rem 1.5rem;
+    color: white;
+    transition: all 0.2s ease;
+  }
+
+  .booking-button::before {
+    content: '';
+    display: block;
+    position: absolute;
+  }
+
+  :deep(.booking-button) {
+    font-style: normal !important;
+  }
+
+  .booking-button-text {
+    display: inline-block;
+    transform: skew(20deg);
+  }
+
+  .booking-button:hover {
+    opacity: 0.9;
+  }
+
+  /* IDŐPONTFOGLALÁS gomb mobil nézeten */
+  .booking-button-mobile {
+    background-color: #c09937;
+    display: inline-block;
+    transform: skew(-20deg);
+    padding: 0.75rem 1.5rem;
+    color: white;
+    transition: all 0.2s ease;
+  }
+
+  .booking-button-mobile:hover {
+    opacity: 0.9;
+  }
+
+  :deep(.booking-button-mobile) {
+    font-style: normal !important;
   }
 
   /* Hamburger animation */
