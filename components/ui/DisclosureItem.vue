@@ -2,7 +2,7 @@
     <div class="mb-2">
         <button @click="toggle" class="flex justify-between w-full px-4 py-2 text-sm font-medium text-left text-purple-900 bg-purple-100 rounded-lg hover:bg-purple-200 focus:outline-none focus-visible:ring focus-visible:ring-purple-500 focus-visible:ring-opacity-75">
             <slot name="title" />
-            <PhosphorIconCaretUp :class="isOpen ? 'rotate-180 transform' : ''" class="w-5 h-5 text-purple-500" />
+            <PhosphorIcon name="caret-up" :class="isOpen ? 'rotate-180 transform' : ''" class="w-5 h-5 text-purple-500" />
         </button>
         <div class="overflow-hidden transition-max-height" :style="{ maxHeight: isOpen ? `${contentHeight}px` : '0' }">
             <div ref="content" class="px-4 pt-4 pb-2 text-sm text-gray-500">
