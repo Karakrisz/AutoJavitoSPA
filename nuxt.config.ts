@@ -1,9 +1,16 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2026-01-12',
-  runtimeConfig: {
-    public: {
-      apiBaseUrl: process.env.API_BASE_URL || '',
+  hooks: {
+    // Nuxt still passes css.devSourcemap, which Vite 8 deprecates in favour of dev.sourcemap.css
+    'vite:extendConfig'(config) {
+      const css = config.css as { devSourcemap?: boolean } | undefined
+      if (css && 'devSourcemap' in css) {
+        const enabled = css.devSourcemap
+        delete css.devSourcemap
+        const dev = ((config as any).dev ??= {})
+        dev.sourcemap = typeof dev.sourcemap === 'object' ? { ...dev.sourcemap, css: enabled } : { css: enabled }
+      }
     },
   },
   devtools: { enabled: true },
@@ -30,6 +37,17 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@nuxtjs/sitemap',
     'nuxt-phosphor-icons',
+    // nuxt-phosphor-icons 2.x registers its auto-import from icons.ts, but only ships icons.js.
+    // Must stay after 'nuxt-phosphor-icons' so this hook runs after the module's own one.
+    (_options, nuxt) => {
+      nuxt.hook('imports:sources', (presets) => {
+        for (const preset of presets) {
+          if (typeof preset.from === 'string' && preset.from.endsWith('nuxt-phosphor-icons/dist/runtime/utils/icons.ts')) {
+            preset.from = preset.from.replace(/\.ts$/, '.js')
+          }
+        }
+      })
+    },
     [
       '@nuxtjs/google-fonts',
       {
@@ -86,11 +104,6 @@ export default defineNuxtConfig({
   site: {
     url: 'https://www.autojavito.net',
     trailingSlash: true,
-  },
-
-  sitemap: {
-    sources: ['/api/sitemap'],
-    // defaults: { priority: 0.7 },
   },
 
   nitro: {

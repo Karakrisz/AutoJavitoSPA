@@ -5,7 +5,6 @@
     { name: 'KEZDŐLAP', link: '/', prefetch: true },
     { name: 'RÓLUNK', link: '/' },
     { name: 'SZOLGÁLTATÁSOK', link: '/' },
-    { name: 'BLOG', link: '/' },
     { name: 'IDŐPONTFOGLALÁS', link: '/', isButton: true },
   ]
 
